@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +18,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView count;
     private Button bu, bd, bl, br;
     private ImageView img1;
+    private int c;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,13 +33,51 @@ public class MainActivity extends AppCompatActivity {
         bu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                img1.setY(img1.getY() + 5);
+                img1.setY(img1.getY() -25);
+                img1.setImageResource(R.drawable.s);
+
+                if (img1.getY()<=200) {
+                    img1.setImageResource(R.drawable.ppsad);
+                    c++;
+                    count.setText(c+"");
+                }
             }
         });
 
         bl.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                img1.setX(img1.getX() + 5);
+                img1.setX(img1.getX() - 25);
+                img1.setImageResource(R.drawable.s);
+
+                if (img1.getX()<=20) {
+                    img1.setImageResource(R.drawable.ppsad);
+                    c++;
+                    count.setText(c+"");
+                }
+
+            }
+
+        });
+        br.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                img1.setX(img1.getX() + 25);
+                img1.setImageResource(R.drawable.s);
+
+                if (img1.getX()>=600) {
+                    img1.setImageResource(R.drawable.ppsad);
+                    c++;
+                    count.setText(c+"");
+                }
+            }
+        });
+        bd.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                img1.setY(img1.getY()+25);
+                if (img1.getY()>=900) {
+                    img1.setImageResource(R.drawable.ppsad);
+                    c++;
+                    count.setText(c+"");
+                }
             }
 
         });
